@@ -1,38 +1,44 @@
-# Loan Approval Prediction App
+# Loan Approval Classification | Educational ML Prototype
 
-## Overview
-An interactive machine learning classification demo that predicts loan approval or rejection from applicant information using a saved model and Streamlit.
+**Python · NumPy · scikit-learn · Streamlit**
 
-## Business Objective
-Explore how applicant and financial attributes can be transformed into model inputs for a loan eligibility prediction prototype.
+An interactive classifier demo that translates an applicant form into model features and displays a model-predicted binary label. It demonstrates model integration, not credit underwriting or eligibility advice.
 
-## Features
-- Eleven inputs covering applicant demographics, employment, income, loan amount, term, credit history and property area.
-- Numerical encoding of categorical inputs.
-- Instant predicted approval or rejection.
+![Application preview](app.png.png)
 
-## Technology Stack
-Python, NumPy, Streamlit, scikit-learn, pandas and pickle.
+## Input contract (from app.py)
 
-## Workflow
-Applicant details → categorical encoding → NumPy feature array → saved model prediction → displayed outcome.
+| Feature group | Input / encoding |
+|---|---|
+| Applicant demographics | Gender, marital status, education and self-employment mapped to 0/1 |
+| Household | Dependents (0–3) |
+| Income | Applicant and coapplicant income (non-negative values) |
+| Loan | Amount and term (non-negative values) |
+| Credit history | Binary indicator |
+| Property area | Rural 0, Semiurban 1, Urban 2 |
 
-The existing project documentation identifies the model as Logistic Regression. Training methodology and evaluation metrics are not independently verified from the application code.
+The exact eleven-feature order is defined in [app.py](app.py). The app loads a saved model named `loan_model.pkl` and calls its predict method. The existing project documentation identifies Logistic Regression, but the saved model's training and validation provenance is not independently established.
 
-## Run Locally
+## Architecture
+
+Applicant form → deterministic numerical encoding → eleven-feature NumPy array → saved classifier → predicted approval/rejection label.
+
+## Run locally
+
 ```bash
-git clone https://github.com/maheshmk30061999-ai/loan-prediction-app.git
-cd loan-prediction-app
 pip install -r requirements.txt
 streamlit run app.py
 ```
-The application expects a trusted saved model named `loan_model.pkl` in the working directory.
 
-## Demo
-![Application screenshot](app.png.png)
+Only load a trusted pickle artifact. The application is a training prototype; do not enter real applicant information.
 
-## Limitations and Future Work
-This is an educational prototype, not a lending decision system. Demographic variables may introduce unfairness; evaluate feature suitability, fairness, validation metrics and regulatory requirements before any real-world use. Document the training dataset and preprocessing pipeline and report held-out evaluation results.
+## Evaluation plan before real-world use
 
-## Author
-Mahesh S
+- Verify the model's training dataset, feature order, units, missing-value handling and target encoding.
+- Use a stratified holdout and report confusion matrix, precision, recall, F1 and ROC-AUC where probabilities are available.
+- Compare against a simple baseline and evaluate across legally relevant groups; demographic attributes may introduce unfairness.
+- Validate data ranges and add an explicit human review process. Never deploy this prototype as an automated lending decision system.
+
+No verified holdout results are claimed here. The original app and model were preserved.
+
+**Author:** [Mahesh S](https://github.com/maheshmk30061999-ai)
