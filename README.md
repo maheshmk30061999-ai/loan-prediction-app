@@ -4,6 +4,8 @@
 
 An interactive classifier demo that translates an applicant form into model features and displays a model-predicted binary label. It demonstrates model integration, not credit underwriting or eligibility advice.
 
+[Open educational demo](https://loan-prediction-app-l9r4zphkqtjrndxwe3xtfa.streamlit.app/) · [Source code](app.py)
+
 ![Application preview](app.png.png)
 
 ## Input contract (from app.py)
@@ -31,6 +33,10 @@ streamlit run app.py
 ```
 
 Only load a trusted pickle artifact. The application is a training prototype; do not enter real applicant information.
+
+## Runtime verification — 17 Dec 2026
+
+The existing hosted app was awakened and tested with fictional inputs only: applicant income 5,000, coapplicant income 1,500, loan amount 120, term 360 and default categorical values (including credit-history indicator 0). It returned a binary model label. This confirms the prediction pathway, not model accuracy or a real loan decision.
 
 ## Evaluation plan before real-world use
 
